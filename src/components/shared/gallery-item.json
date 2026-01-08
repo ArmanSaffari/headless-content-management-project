@@ -1,0 +1,51 @@
+{
+  "collectionName": "components_shared_gallery_items",
+  "info": {
+    "displayName": "Gallery Item",
+    "icon": "picture",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "isExternal": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "externalLink": {
+      "type": "string"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "caption": {
+      "type": "text"
+    },
+    "showCaption": {
+      "type": "boolean",
+      "default": true
+    },
+    "link": {
+      "type": "string"
+    },
+
+    "styles": {
+      "type": "json"
+    }
+  }
+}

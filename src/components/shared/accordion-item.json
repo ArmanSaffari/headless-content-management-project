@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_items",
+  "info": {
+    "displayName": "Accordion Item",
+    "icon": "arrowRight",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "type": "text"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    } 
+  }
+}

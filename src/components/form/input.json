@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_form_inputs",
+  "info": {
+    "displayName": "input",
+    "icon": "hashtag"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["text", "email", "password", "number", "url", "tel"],
+      "default": "text",
+      "required": true
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "settings": {
+      "type": "json"
+    },
+    "styles": {
+      "type": "json"
+    },
+    "widthPercent": {
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "default": 100
+    }
+  }
+}

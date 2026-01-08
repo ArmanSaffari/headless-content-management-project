@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_site_working_hours_exceptions",
+  "info": {
+    "displayName": "Working Hour Exception",
+    "icon": "calendar-x",
+    "description": "Exception to regular working hours (by date)"
+  },
+  "options": {},
+  "attributes": {
+    "date": {
+      "type": "date",
+      "required": true
+    },
+    "isClosed": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "startTime": {
+      "type": "time"
+    },
+    "endTime": {
+      "type": "time"
+    },
+    "description_en": {
+      "type": "text"
+    },
+    "description_fr": {
+      "type": "text"
+    }
+  }
+}

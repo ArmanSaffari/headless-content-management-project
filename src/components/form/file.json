@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_form_files",
+  "info": {
+    "displayName": "File",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "accept": {
+      "type": "string"
+    },
+    "multiple": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "settings": {
+      "type": "json"
+    },
+    "styles": {
+      "type": "json"
+    },
+    "widthPercent": {
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "default": 100
+    }
+  }
+}

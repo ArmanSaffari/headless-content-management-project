@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_site_working_hours",
+  "info": {
+    "displayName": "Working Hours",
+    "icon": "clock",
+    "description": "Fixed 7-day weekly working hours with isClosed flag (CamelCase)"
+  },
+  "options": {},
+  "attributes": {
+    "mondayIsClosed": { "type": "boolean", "default": false },
+    "mondayStartTime": { "type": "time" },
+    "mondayEndTime": { "type": "time" },
+
+    "tuesdayIsClosed": { "type": "boolean", "default": false },
+    "tuesdayStartTime": { "type": "time" },
+    "tuesdayEndTime": { "type": "time" },
+
+    "wednesdayIsClosed": { "type": "boolean", "default": false },
+    "wednesdayStartTime": { "type": "time" },
+    "wednesdayEndTime": { "type": "time" },
+
+    "thursdayIsClosed": { "type": "boolean", "default": false },
+    "thursdayStartTime": { "type": "time" },
+    "thursdayEndTime": { "type": "time" },
+
+    "fridayIsClosed": { "type": "boolean", "default": false },
+    "fridayStartTime": { "type": "time" },
+    "fridayEndTime": { "type": "time" },
+
+    "saturdayIsClosed": { "type": "boolean", "default": false },
+    "saturdayStartTime": { "type": "time" },
+    "saturdayEndTime": { "type": "time" },
+
+    "sundayIsClosed": { "type": "boolean", "default": false },
+    "sundayStartTime": { "type": "time" },
+    "sundayEndTime": { "type": "time" }
+  }
+}
+

@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_order_order_items",
+  "info": {
+    "displayName": "Order Item"
+  },
+  "options": {},
+  "attributes": {
+    "itemType": {
+      "type": "enumeration",
+      "enum": [
+        "attendee",
+        "subscription",
+        "donation"
+      ]
+    },
+    "itemPrice": {
+      "type": "decimal"
+    },
+    "attendee": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::attendee.attendee"
+    },
+    "subscription": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::subscription.subscription"
+    },
+    "donation_campaign": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::donation-campaign.donation-campaign"
+    }
+  },
+  "config": {}
+}

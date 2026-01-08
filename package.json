@@ -1,0 +1,50 @@
+{
+  "name": "jpl-cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "deploy": "strapi deploy",
+    "develop": "strapi develop",
+    "seed:example": "node ./scripts/seed.js",
+    "reindex:search": "node ./scripts/reindex-search.js",
+    "start": "strapi start",
+    "strapi": "strapi"
+  },
+  "dependencies": {
+    "@strapi/plugin-cloud": "5.4.1",
+    "@strapi/plugin-color-picker": "^5.26.0",
+    "@strapi/plugin-documentation": "^5.26.0",
+    "@strapi/plugin-sentry": "^5.26.0",
+    "@strapi/plugin-seo": "^2.0.8",
+    "@strapi/plugin-users-permissions": "^5.26.0",
+    "@strapi/provider-email-nodemailer": "^5.26.0",
+    "@strapi/sdk-plugin": "^5.3.2",
+    "@strapi/strapi": "^5.26.0",
+    "ajv": "^8.17.1",
+    "axios": "^1.11.0",
+    "better-sqlite3": "11.3.0",
+    "crypto": "^1.0.1",
+    "date-holidays": "^3.25.1",
+    "dayjs": "^1.11.15",
+    "fs-extra": "^10.1.0",
+    "fuse.js": "^7.1.0",
+    "knex": "^3.1.0",
+    "mime-types": "^2.1.35",
+    "mysql2": "^3.14.3",
+    "nodemailer": "^6.10.1",
+    "pg": "^8.16.3",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.1.14"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=22.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "e27f94b5-482c-4011-a18e-3391fbb77e6d"
+  }
+}

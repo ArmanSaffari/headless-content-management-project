@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "patrons",
+  "info": {
+    "singularName": "patron",
+    "pluralName": "patrons",
+    "displayName": "Patron",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "date_of_birth": {
+      "type": "datetime"
+    },
+    "accessability": {
+      "type": "string"
+    },
+    "account_holder": {
+      "type": "boolean"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "patron"
+    },
+    "attendee": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::attendee.attendee",
+      "mappedBy": "patron"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

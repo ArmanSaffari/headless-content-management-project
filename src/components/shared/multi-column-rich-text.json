@@ -1,0 +1,50 @@
+{
+  "collectionName": "components_shared_multi_column_rich_texts",
+  "info": {
+    "displayName": "Multi Column Rich Text",
+    "icon": "filter",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "grid",
+        "flex",
+        "masonry"
+      ],
+      "default": "grid"
+    },
+    "title": {
+      "type": "string"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true
+    },
+    "numberOfColumns": {
+      "type": "integer",
+      "default": 1
+    },
+    "primaryColor": {
+      "type": "string"
+    },
+    "styles": {
+      "type": "json"
+    },
+    "items": {
+      "displayName": "Multi Column Item",
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.multi-column-item"
+    }
+  }
+}

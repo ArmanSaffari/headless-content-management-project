@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "event_sessions",
+  "info": {
+    "singularName": "event-session",
+    "pluralName": "event-sessions",
+    "displayName": "Event-Session"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "start_at": {
+      "type": "datetime",
+      "required": true
+    },
+    "end_at": {
+      "type": "datetime",
+      "required": true
+    },
+    "deletedAt": {
+      "type": "datetime",
+      "default": null
+    },
+    "event": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::event.event",
+      "inversedBy": "event_sessions"
+    }
+  }
+}

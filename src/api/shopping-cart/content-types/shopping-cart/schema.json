@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shopping_carts",
+  "info": {
+    "singularName": "shopping-cart",
+    "pluralName": "shopping-carts",
+    "displayName": "Shopping Cart"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "shopping_cart"
+    },
+    "originalTotalPrice": {
+      "type": "decimal"
+    },
+    "discountPercentage": {
+      "type": "integer"
+    },
+    "discountAmount": {
+      "type": "decimal"
+    },
+    "discountedTotalPrice": {
+      "type": "decimal"
+    },
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shopping-cart-item.shopping-cart-item",
+      "mappedBy": "shopping_cart"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

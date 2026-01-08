@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "template_comps",
+  "info": {
+    "singularName": "template-comp",
+    "pluralName": "template-comps",
+    "displayName": "Template-Comp"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "block": {
+      "type": "string",
+      "required": true
+    },
+    "siteSection": {
+      "type": "enumeration",
+      "enum": [
+        "library",
+        "nbcl",
+        "archives"
+      ],
+      "required": true
+    },
+    "styles": {
+      "type": "json"
+    },
+    "itemsStyles": {
+      "type": "json"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

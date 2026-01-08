@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_custom_htmls",
+  "info": {
+    "displayName": "Custom HTML",
+    "icon": "code"
+  },
+  "options": {},
+  "attributes": {
+    "content": {
+      "type": "text"
+    },
+    "css": {
+      "type": "text"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    }
+  }
+}

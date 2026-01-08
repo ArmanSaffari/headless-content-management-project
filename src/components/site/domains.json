@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_site_domains",
+  "info": {
+    "displayName": "domains",
+    "icon": "globe"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    }
+  }
+}

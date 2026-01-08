@@ -1,0 +1,895 @@
+{
+  "info": {
+    "name": "Media API - Strapi v5",
+    "description": "Complete collection for Media Asset, Media Folder, and Media Tag endpoints including custom endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Media Asset",
+      "item": [
+        {
+          "name": "Custom Endpoints",
+          "item": [
+            {
+              "name": "Upload Asset v2",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "files",
+                      "type": "file",
+                      "src": [],
+                      "description": "File(s) to upload"
+                    },
+                    {
+                      "key": "folderId",
+                      "value": "",
+                      "type": "text",
+                      "description": "Optional: Folder ID to upload to. If not provided, uploads to root folder (/)"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/upload/v2",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", "upload", "v2"]
+                },
+                "description": "Upload media asset(s) and attach path. Files are uploaded to the specified folder or root folder if not specified."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Folders Tree",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/folders/:folderPath/tree",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", "folders", ":folderPath", "tree"],
+                  "variable": [
+                    {
+                      "key": "folderPath",
+                      "value": "/",
+                      "description": "Folder path (use '/' for root, URL encode if needed)"
+                    }
+                  ]
+                },
+                "description": "Get nested tree structure of all folders (up to 10 levels deep). Use '/' for root folder."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Assets by Folder",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/folders/:folderPath?populate=*&pagination[page]=1&pagination[pageSize]=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", "folders", ":folderPath"],
+                  "query": [
+                    {
+                      "key": "populate",
+                      "value": "*",
+                      "description": "Populate relations (use '*' for all or specify fields)"
+                    },
+                    {
+                      "key": "pagination[page]",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "pagination[pageSize]",
+                      "value": "10",
+                      "description": "Items per page"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "name:asc",
+                      "description": "Sort field and order (e.g., 'name:asc', 'createdAt:desc')",
+                      "disabled": true
+                    },
+                    {
+                      "key": "filters",
+                      "value": "",
+                      "description": "Strapi filters (JSON format)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "folder",
+                      "value": "",
+                      "description": "Override folder path from query param",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "folderPath",
+                      "value": "/",
+                      "description": "Folder path (use '/' for root)"
+                    }
+                  ]
+                },
+                "description": "Get media assets by folder with standard Strapi query params. Supports pagination, sorting, filtering, and population."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Assets by Folder Include",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/folders/:folderPath/include?folders[]=folder1&folders[]=folder2&populate=*&pagination[page]=1&pagination[pageSize]=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", "folders", ":folderPath", "include"],
+                  "query": [
+                    {
+                      "key": "folders[]",
+                      "value": "folder1",
+                      "description": "Folder name, path, or ID to include (can specify multiple)"
+                    },
+                    {
+                      "key": "folders[]",
+                      "value": "folder2",
+                      "description": "Additional folder to include"
+                    },
+                    {
+                      "key": "populate",
+                      "value": "*",
+                      "description": "Populate relations"
+                    },
+                    {
+                      "key": "pagination[page]",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "pagination[pageSize]",
+                      "value": "10",
+                      "description": "Items per page"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "name:asc",
+                      "description": "Sort field and order",
+                      "disabled": true
+                    },
+                    {
+                      "key": "filters",
+                      "value": "",
+                      "description": "Additional Strapi filters",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "folderPath",
+                      "value": "/",
+                      "description": "Base folder path (used if folders not specified)"
+                    }
+                  ]
+                },
+                "description": "Get only media assets that are children/descendants of specified folders. If folders not specified, uses folderPath from URL."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Assets by Folder Exclude",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/folders/:folderPath/exclude?folders[]=folder1&populate=*&pagination[page]=1&pagination[pageSize]=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", "folders", ":folderPath", "exclude"],
+                  "query": [
+                    {
+                      "key": "folders[]",
+                      "value": "folder1",
+                      "description": "Folder name, path, or ID to exclude (can specify multiple)"
+                    },
+                    {
+                      "key": "populate",
+                      "value": "*",
+                      "description": "Populate relations"
+                    },
+                    {
+                      "key": "pagination[page]",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "pagination[pageSize]",
+                      "value": "10",
+                      "description": "Items per page"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "name:asc",
+                      "description": "Sort field and order",
+                      "disabled": true
+                    },
+                    {
+                      "key": "filters",
+                      "value": "",
+                      "description": "Additional Strapi filters",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "folderPath",
+                      "value": "/",
+                      "description": "Base folder path"
+                    }
+                  ]
+                },
+                "description": "Get all media assets excluding children/descendants of specified folders."
+              },
+              "response": []
+            },
+            {
+              "name": "Move Asset",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"targetFolderId\": 2\n  // OR use targetFolderPath:\n  // \"targetFolderPath\": \"/documents/images\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/move/:assetId",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", "move", ":assetId"],
+                  "variable": [
+                    {
+                      "key": "assetId",
+                      "value": "1",
+                      "description": "Document ID of the asset to move"
+                    }
+                  ]
+                },
+                "description": "Move a media asset from one folder to another. Provide either targetFolderId or targetFolderPath in the request body."
+              },
+              "response": []
+            }
+          ],
+          "description": "Custom endpoints for media-asset operations"
+        },
+        {
+          "name": "Default Strapi Endpoints",
+          "item": [
+            {
+              "name": "Get All Media Assets",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets?populate=*&pagination[page]=1&pagination[pageSize]=10&sort=createdAt:desc",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets"],
+                  "query": [
+                    {
+                      "key": "populate",
+                      "value": "*",
+                      "description": "Populate relations (use '*' for all)"
+                    },
+                    {
+                      "key": "pagination[page]",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "pagination[pageSize]",
+                      "value": "10",
+                      "description": "Items per page"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "createdAt:desc",
+                      "description": "Sort field and order"
+                    },
+                    {
+                      "key": "filters",
+                      "value": "",
+                      "description": "Strapi filters (JSON format)",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Get all media assets with pagination, sorting, and filtering support"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Media Asset by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/:id?populate=*",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", ":id"],
+                  "query": [
+                    {
+                      "key": "populate",
+                      "value": "*",
+                      "description": "Populate relations"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "description": "Document ID of the media asset"
+                    }
+                  ]
+                },
+                "description": "Get a single media asset by document ID"
+              },
+              "response": []
+            },
+            {
+              "name": "Create Media Asset",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"data\": {\n    \"name\": \"Example Asset\",\n    \"folder\": 1,\n    \"is_external\": false,\n    \"path\": \"/example/path\",\n    \"url\": \"https://example.com/file.jpg\",\n    \"mime\": \"image/jpeg\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets"]
+                },
+                "description": "Create a new media asset. Note: For file uploads, use the /upload/v2 endpoint instead."
+              },
+              "response": []
+            },
+            {
+              "name": "Update Media Asset",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"data\": {\n    \"name\": \"Updated Asset Name\",\n    \"folder\": 2\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", ":id"],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "description": "Document ID of the media asset to update"
+                    }
+                  ]
+                },
+                "description": "Update a media asset by document ID"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Media Asset",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/media-assets/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "media-assets", ":id"],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "description": "Document ID of the media asset to delete"
+                    }
+                  ]
+                },
+                "description": "Delete a media asset by document ID"
+              },
+              "response": []
+            }
+          ],
+          "description": "Default Strapi v5 REST API endpoints for media-asset"
+        }
+      ],
+      "description": "Media Asset endpoints - custom and default Strapi v5"
+    },
+    {
+      "name": "Media Folder",
+      "item": [
+        {
+          "name": "Get All Media Folders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media-folders?populate=*&pagination[page]=1&pagination[pageSize]=10&sort=name:asc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-folders"],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*",
+                  "description": "Populate relations (use '*' for all)"
+                },
+                {
+                  "key": "pagination[page]",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "pagination[pageSize]",
+                  "value": "10",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "sort",
+                  "value": "name:asc",
+                  "description": "Sort field and order"
+                },
+                {
+                  "key": "filters",
+                  "value": "",
+                  "description": "Strapi filters (JSON format)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all media folders with pagination, sorting, and filtering support"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Media Folder by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media-folders/:id?populate=*",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-folders", ":id"],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*",
+                  "description": "Populate relations (children, parent, files)"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Document ID of the media folder"
+                }
+              ]
+            },
+            "description": "Get a single media folder by document ID with relations populated"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Media Folder",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"New Folder\",\n    \"path\": \"/new-folder\",\n    \"parent\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media-folders",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-folders"]
+            },
+            "description": "Create a new media folder. Path must be unique."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Media Folder",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"Updated Folder Name\",\n    \"path\": \"/updated-folder\",\n    \"parent\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media-folders/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-folders", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Document ID of the media folder to update"
+                }
+              ]
+            },
+            "description": "Update a media folder by document ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Media Folder",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media-folders/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-folders", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Document ID of the media folder to delete"
+                }
+              ]
+            },
+            "description": "Delete a media folder by document ID"
+          },
+          "response": []
+        }
+      ],
+      "description": "Default Strapi v5 REST API endpoints for media-folder"
+    },
+    {
+      "name": "Media Tag",
+      "item": [
+        {
+          "name": "Get All Media Tags",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media-tags?populate=*&pagination[page]=1&pagination[pageSize]=10&sort=name:asc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-tags"],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*",
+                  "description": "Populate relations (use '*' for all)"
+                },
+                {
+                  "key": "pagination[page]",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "pagination[pageSize]",
+                  "value": "10",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "sort",
+                  "value": "name:asc",
+                  "description": "Sort field and order"
+                },
+                {
+                  "key": "filters",
+                  "value": "",
+                  "description": "Strapi filters (JSON format)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all media tags with pagination, sorting, and filtering support"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Media Tag by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media-tags/:id?populate=*",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-tags", ":id"],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*",
+                  "description": "Populate relations"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Document ID of the media tag"
+                }
+              ]
+            },
+            "description": "Get a single media tag by document ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Media Tag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"Example Tag\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media-tags",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-tags"]
+            },
+            "description": "Create a new media tag"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Media Tag",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"Updated Tag Name\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media-tags/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-tags", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Document ID of the media tag to update"
+                }
+              ]
+            },
+            "description": "Update a media tag by document ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Media Tag",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/media-tags/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "media-tags", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "Document ID of the media tag to delete"
+                }
+              ]
+            },
+            "description": "Delete a media tag by document ID"
+          },
+          "response": []
+        }
+      ],
+      "description": "Default Strapi v5 REST API endpoints for media-tag"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:1337",
+      "type": "string",
+      "description": "Base URL for the Strapi API (default: http://localhost:1337)"
+    }
+  ]
+}
+

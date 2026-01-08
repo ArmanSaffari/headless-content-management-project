@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payments",
+  "info": {
+    "singularName": "payment",
+    "pluralName": "payments",
+    "displayName": "Payment",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "transactionId": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "decimal"
+    },
+    "paymentDate": {
+      "type": "datetime"
+    },
+    "paymentMethod": {
+      "type": "string"
+    },
+    "paymentGateway": {
+      "type": "string"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "payment"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

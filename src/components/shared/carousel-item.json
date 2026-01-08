@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_shared_carousel_items",
+  "info": {
+    "displayName": "Carousel Item",
+    "icon": "expand",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "file": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "buttonText": {
+      "type": "string"
+    },
+    "showButton": {
+      "type": "boolean",
+      "default": true
+    },
+    "buttonLink": {
+      "type": "string"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    }
+  }
+}

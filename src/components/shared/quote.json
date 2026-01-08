@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_quotes",
+  "info": {
+    "displayName": "Quote",
+    "icon": "indent"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    },
+    "customCss": {
+      "type": "text",
+      "default": "",
+      "description": "Raw CSS rules that will be applied to this component"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    }
+  }
+}

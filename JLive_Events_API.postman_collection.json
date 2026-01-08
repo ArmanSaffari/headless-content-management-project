@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "JLive Events API",
+    "description": "Collection for JLive event endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add JLive Event (Both Locales)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": {\n    \"external_id\": \"13133\",\n    \"external_org_id\": 121,\n    \"external_source\": \"jlive\",\n    \"site_section\": \"library\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/events/jlive",
+          "host": ["{{base_url}}"],
+          "path": ["api", "events", "jlive"]
+        },
+        "description": "Create new event from JLive in both EN and FR-CA locales. Checks if event exists in Strapi first."
+      },
+      "response": []
+    },
+    {
+      "name": "Add JLive Event (English Only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": {\n    \"external_id\": \"13133\",\n    \"external_org_id\": 121,\n    \"external_source\": \"jlive\",\n    \"site_section\": \"library\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/events/jlive?locale=en",
+          "host": ["{{base_url}}"],
+          "path": ["api", "events", "jlive"],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en",
+              "description": "Fetch only English locale"
+            }
+          ]
+        },
+        "description": "Create event from JLive in English only. Returns error if event already exists in EN."
+      },
+      "response": []
+    },
+    {
+      "name": "Add JLive Event (French Only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": {\n    \"external_id\": \"13133\",\n    \"external_org_id\": 121,\n    \"external_source\": \"jlive\",\n    \"site_section\": \"library\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/events/jlive?locale=fr-CA",
+          "host": ["{{base_url}}"],
+          "path": ["api", "events", "jlive"],
+          "query": [
+            {
+              "key": "locale",
+              "value": "fr-CA",
+              "description": "Fetch only French-Canadian locale"
+            }
+          ]
+        },
+        "description": "Create event from JLive in French-Canadian only. Returns error if event already exists in FR-CA."
+      },
+      "response": []
+    },
+    {
+      "name": "Sync JLive Event (Both Locales)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": {\n    \"external_id\": \"13133\",\n    \"external_org_id\": 121,\n    \"site_section\": \"library\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/events/jlive",
+          "host": ["{{base_url}}"],
+          "path": ["api", "events", "jlive"]
+        },
+        "description": "Sync existing event with fresh JLive data for both locales. Returns error if event doesn't exist."
+      },
+      "response": []
+    },
+    {
+      "name": "Sync JLive Event (English Only)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": {\n    \"external_id\": \"13133\",\n    \"external_org_id\": 121,\n    \"site_section\": \"library\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/events/jlive?locale=en",
+          "host": ["{{base_url}}"],
+          "path": ["api", "events", "jlive"],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en",
+              "description": "Sync only English locale"
+            }
+          ]
+        },
+        "description": "Sync existing event with fresh JLive data for English only."
+      },
+      "response": []
+    },
+    {
+      "name": "Get JLive Event by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/events/jlive/:id?orgId=121&locale=en",
+          "host": ["{{base_url}}"],
+          "path": ["api", "events", "jlive", ":id"],
+          "query": [
+            {
+              "key": "orgId",
+              "value": "121",
+              "description": "Organization ID (optional, defaults to env variable)"
+            },
+            {
+              "key": "locale",
+              "value": "en",
+              "description": "Language code (optional, defaults to 'en')"
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "13133",
+              "description": "JLive Event ID"
+            }
+          ]
+        },
+        "description": "Fetch event data directly from JLive API by event ID with custom params"
+      },
+      "response": []
+    },
+    {
+      "name": "Get JLive Event by ID (Minimal)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/events/jlive/:id",
+          "host": ["{{base_url}}"],
+          "path": ["api", "events", "jlive", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "13133",
+              "description": "JLive Event ID"
+            }
+          ]
+        },
+        "description": "Fetch event data from JLive API using default org ID and locale"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:1337",
+      "type": "string"
+    }
+  ]
+}
+

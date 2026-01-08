@@ -1,0 +1,148 @@
+{
+  "description": "Sample JSON structure for conditional email recipients - store this in your database",
+  
+  "example1_department_routing": {
+    "isConditionalRecipients": true,
+    "conditionalRecipients": {
+      "department": [
+        {
+          "value": "sales",
+          "recipients": [
+            "sales@company.com",
+            "sales-manager@company.com"
+          ]
+        },
+        {
+          "value": "support",
+          "recipients": [
+            "support@company.com"
+          ]
+        },
+        {
+          "value": "hr",
+          "recipients": [
+            "hr@company.com",
+            "recruiting@company.com"
+          ]
+        },
+        {
+          "value": "it",
+          "recipients": [
+            "it-support@company.com",
+            "it-admin@company.com"
+          ]
+        }
+      ]
+    }
+  },
+
+  "example2_multi_field_routing": {
+    "isConditionalRecipients": true,
+    "conditionalRecipients": {
+      "department": [
+        {
+          "value": "engineering",
+          "recipients": ["engineering@company.com"]
+        },
+        {
+          "value": "marketing",
+          "recipients": ["marketing@company.com"]
+        }
+      ],
+      "priority": [
+        {
+          "value": "urgent",
+          "recipients": ["urgent-alerts@company.com", "manager@company.com"]
+        },
+        {
+          "value": "high",
+          "recipients": ["high-priority@company.com"]
+        },
+        {
+          "value": "normal",
+          "recipients": ["normal-queue@company.com"]
+        }
+      ],
+      "region": [
+        {
+          "value": "north-america",
+          "recipients": ["na-team@company.com"]
+        },
+        {
+          "value": "europe",
+          "recipients": ["eu-team@company.com"]
+        },
+        {
+          "value": "asia",
+          "recipients": ["asia-team@company.com"]
+        }
+      ]
+    }
+  },
+
+  "example3_inquiry_type": {
+    "isConditionalRecipients": true,
+    "conditionalRecipients": {
+      "inquiryType": [
+        {
+          "value": "general",
+          "recipients": ["info@company.com"]
+        },
+        {
+          "value": "partnership",
+          "recipients": ["partnerships@company.com", "business-dev@company.com"]
+        },
+        {
+          "value": "press",
+          "recipients": ["press@company.com", "pr-manager@company.com"]
+        },
+        {
+          "value": "technical",
+          "recipients": ["tech-support@company.com"]
+        }
+      ]
+    }
+  },
+
+  "example4_combined_with_other_options": {
+    "comment": "You can combine conditional recipients with other recipient options",
+    "to": ["admin@company.com"],
+    "responseToUser": true,
+    "isConditionalRecipients": true,
+    "conditionalRecipients": {
+      "serviceType": [
+        {
+          "value": "consultation",
+          "recipients": ["consultants@company.com"]
+        },
+        {
+          "value": "training",
+          "recipients": ["training@company.com"]
+        }
+      ]
+    },
+    "subject": "New {{serviceType}} Request from {{name}}",
+    "template": {
+      "subject": "New {{serviceType}} Request",
+      "html": "<p>Hello,</p><p>New {{serviceType}} request from {{name}}</p><p>Email: {{email}}</p>",
+      "text": "New {{serviceType}} request from {{name}}. Email: {{email}}"
+    }
+  },
+
+  "minimal_example": {
+    "isConditionalRecipients": true,
+    "conditionalRecipients": {
+      "category": [
+        {
+          "value": "billing",
+          "recipients": ["billing@company.com"]
+        },
+        {
+          "value": "technical",
+          "recipients": ["support@company.com"]
+        }
+      ]
+    }
+  }
+}
+

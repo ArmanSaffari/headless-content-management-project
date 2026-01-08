@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_shared_forms",
+  "info": {
+    "displayName": "Form",
+    "icon": "form"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true
+    },
+    "formId": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::form.form"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "archives-newsletter",
+        "contact-us",
+        "archives-group-visit",
+        "custom"
+      ]
+    },
+    "styles": {
+      "type": "json"
+    },
+    "customCss": {
+      "type": "json"
+    }
+  }
+}

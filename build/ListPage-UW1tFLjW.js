@@ -1,0 +1,1 @@
+import{j as t}from"./strapi-mja3ecgk.js";import{ListPageCE as i}from"./ListPage-BEpXEgxa.js";import{u as o}from"./useLicenseLimitNotification-BOUS8Ydz.js";import"./SearchInput-BUUSCLr6.js";import"./users-Dre-oh2V.js";import"./SelectRoles-Dn4spmJJ.js";import"./useAdminRoles-BYYtA0vQ.js";import"./isNil-D0LaoFZL.js";const u=()=>(o(),t.jsx(i,{}));export{u as UserListPageEE};

@@ -1,0 +1,71 @@
+{
+  "collectionName": "components_shared_multi_column_items",
+  "info": {
+    "displayName": "Multi Column Item",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "body": {
+      "type": "text"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "customCss": {
+      "type": "text",
+      "description": "Raw CSS rules that will be applied to this component"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    },
+    "link": {
+      "type": "string"
+    },
+    "onClickItem": {
+      "type": "enumeration",
+      "null": true,
+      "enum": [
+        "none",
+        "openLink",
+        "openLinkInNewTab",
+        "downloadFile",
+        "openPreviewFilesPopup",
+        "openFilePopup"
+      ]
+    },
+    "onClickFile": {
+      "type": "enumeration",
+      "null": true,
+      "enum": [
+        "none",
+        "openLink",
+        "openLinkInNewTab",
+        "downloadFile",
+        "openFilePreviewPopup",
+        "openFilePopup"
+      ]
+    },
+    "previewFiles": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}

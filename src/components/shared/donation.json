@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_donations",
+  "info": {
+    "displayName": "Donation",
+    "icon": "magic",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "donation_campaign": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::donation-campaign.donation-campaign"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    },
+    "showDetails": {
+      "type": "boolean"
+    },
+    "showBlocks": {
+      "type": "boolean"
+    }
+  }
+}

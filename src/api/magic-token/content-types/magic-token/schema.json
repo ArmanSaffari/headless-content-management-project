@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "magic_tokens",
+  "info": {
+    "singularName": "magic-token",
+    "pluralName": "magic-tokens",
+    "displayName": "Magic Token"
+  },
+  "options": {
+    "comment": ""
+  },
+  "attributes": {
+    "code": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "expiresAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "used": {
+      "type": "boolean",
+      "default": false
+    },
+    "redirectUrl": {
+      "type": "string"
+    },
+    "ipAddress": {
+      "type": "string"
+    },
+    "userAgent": {
+      "type": "text"
+    }
+  }
+}

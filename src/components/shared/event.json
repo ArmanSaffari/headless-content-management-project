@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_events",
+  "info": {
+    "displayName": "Event",
+    "icon": "crop"
+  },
+  "options": {},
+  "attributes": {
+    "event": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::article.article"
+    },
+    "Styles": {
+      "type": "json"
+    },
+    "showDetails": {
+      "type": "boolean",
+      "default": false
+    },
+    "showBlocks": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_shared_widgets",
+  "info": {
+    "displayName": "widget",
+    "icon": "book"
+  },
+  "options": {},
+  "attributes": {
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "exhibition-hero",
+        "related-exhibitions",
+        "all-galleries",
+        "meetings-files-by-year",
+        "news-cards",
+        "meetings-cards",
+        "meetings-calendar",
+        "materials-decades",
+        "newsletter",
+        "new-upcoming-books",
+        "staff-picks-books",
+        "blogs",
+        "map-address",
+        "authors-list",
+        "page-tags"
+      ]
+    },
+    "data": {
+      "type": "json"
+    },
+    "styles": {
+      "type": "json"
+    },
+    "customCss": {
+      "type": "json"
+    }
+  }
+}

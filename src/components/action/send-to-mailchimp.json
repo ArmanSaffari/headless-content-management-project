@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_action_send_to_mailchimps",
+  "info": {
+    "displayName": "Send To Mailchimp",
+    "icon": "play"
+  },
+  "options": {},
+  "attributes": {
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "listId": {
+      "type": "string",
+      "required": true
+    },
+    "dataMapping": {
+      "type": "json",
+      "required": true
+    },
+    "errorOnFailure": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

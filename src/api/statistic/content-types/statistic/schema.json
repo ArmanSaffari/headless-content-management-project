@@ -1,0 +1,36 @@
+{
+  "kind": "singleType",
+  "collectionName": "statistics",
+  "info": {
+    "singularName": "statistic",
+    "pluralName": "statistics",
+    "displayName": "Statistic"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "years": {
+      "type": "integer"
+    },
+    "booksAvailable": {
+      "type": "biginteger"
+    },
+    "booksBorrowedByPublic": {
+      "type": "biginteger"
+    },
+    "purchasedTickets": {
+      "type": "biginteger"
+    },
+    "libraryMembers": {
+      "type": "biginteger"
+    },
+    "volunteers": {
+      "type": "biginteger"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

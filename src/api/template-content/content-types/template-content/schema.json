@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "template_contents",
+  "info": {
+    "singularName": "template-content",
+    "pluralName": "template-contents",
+    "displayName": "Template-Content",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

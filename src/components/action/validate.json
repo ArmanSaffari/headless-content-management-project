@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_action_validates",
+  "info": {
+    "displayName": "Validate",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "errorOnFailure": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

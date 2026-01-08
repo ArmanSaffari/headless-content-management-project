@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "nodenext",
+    "module": "NodeNext",
+    "target": "ES2021",
+    "checkJs": false,
+    "allowJs": true
+  }
+}

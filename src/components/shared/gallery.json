@@ -1,0 +1,59 @@
+{
+  "collectionName": "components_shared_galleries",
+  "info": {
+    "displayName": "Gallery",
+    "icon": "apps",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "customCss": {
+      "type": "text",
+      "description": "Raw CSS rules that will be applied to this component"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    },
+    "title": {
+      "type": "string"
+    },
+    "showTitle": {
+      "type": "boolean"
+    },
+    "showDescription": {
+      "type": "boolean"
+    },
+    "items": {
+      "displayName": "Gallery item",
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.gallery-item"
+    },
+    "showButton": {
+      "type": "boolean"
+    },
+    "buttonText": {
+      "type": "string"
+    },
+    "buttonLink": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "primary-horizontal-slider",
+        "secondary-horizontal-slider",
+        "two-row-horizontal-slider",
+        "multi-cards"
+      ]
+    },
+    "primaryColor": {
+      "type": "string"
+    }
+  }
+}

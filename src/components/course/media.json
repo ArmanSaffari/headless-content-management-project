@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_course_videos",
+  "info": {
+    "displayName": "media",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "videos",
+        "images",
+        "files"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "media_folders",
+  "info": {
+    "singularName": "media-folder",
+    "pluralName": "media-folders",
+    "displayName": "Media-Folder",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "path": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::media-folder.media-folder",
+      "mappedBy": "parent"
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::media-folder.media-folder",
+      "inversedBy": "children"
+    },
+    "files": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::media-asset.media-asset",
+      "mappedBy": "folder"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

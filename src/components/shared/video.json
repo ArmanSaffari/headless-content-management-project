@@ -1,0 +1,63 @@
+{
+  "collectionName": "components_shared_videos",
+  "info": {
+    "displayName": "Video",
+    "icon": "play",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "showTitle": {
+      "type": "boolean"
+    },
+    "showDescription": {
+      "type": "boolean"
+    },
+    "description": {
+      "type": "text"
+    },
+    "descriptionPosition": {
+      "type": "enumeration",
+      "enum": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "isExternal": {
+      "type": "boolean"
+    },
+    "externalLink": {
+      "type": "string"
+    },
+    "externalSource": {
+      "type": "enumeration",
+      "enum": [
+        "Youtube",
+        "Vimeo",
+        "Other"
+      ]
+    },
+    "customCss": {
+      "type": "text",
+      "description": "Raw CSS rules that will be applied to this component"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    }
+  }
+}

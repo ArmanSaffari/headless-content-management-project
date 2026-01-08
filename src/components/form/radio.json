@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_form_radios",
+  "info": {
+    "displayName": "Radio",
+    "icon": "clock"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "options": {
+      "type": "json",
+      "required": true
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "settings": {
+      "type": "json"
+    },
+    "styles": {
+      "type": "json"
+    },
+    "widthPercent": {
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "default": 100
+    }
+  }
+}

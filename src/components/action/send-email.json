@@ -1,0 +1,54 @@
+{
+  "collectionName": "components_action_send_emails",
+  "info": {
+    "displayName": "send Email",
+    "icon": "play",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "responseToUser": {
+      "type": "boolean",
+      "default": false
+    },
+    "to": {
+      "type": "email"
+    },
+    "isMultipleRecipients": {
+      "type": "boolean",
+      "default": false
+    },
+    "recipients": {
+      "type": "json"
+    },
+    "isConditionalRecipients": {
+      "type": "boolean",
+      "default": false
+    },
+    "conditionalRecipients": {
+      "type": "json"
+    },
+    "template": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::email-template.email-template"
+    },
+    "errorOnFailure": {
+      "type": "boolean",
+      "default": false
+    },
+    "subject": {
+      "type": "string"
+    },
+    "html": {
+      "type": "text" 
+    },
+    "text": {
+      "type": "text" 
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_course_externals",
+  "info": {
+    "displayName": "external"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "externalLink": {
+      "type": "string"
+    },
+    "externalSource": {
+      "type": "enumeration",
+      "enum": [
+        "Canva",
+        "Youtube",
+        "Vimeo",
+        "Other"
+      ]
+    }
+  }
+}

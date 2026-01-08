@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_form_textareas",
+  "info": {
+    "displayName": "textarea",
+    "icon": "italic"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "defaultValue": {
+      "type": "text"
+    },
+    "settings": {
+      "type": "json"
+    },
+    "styles": {
+      "type": "json"
+    },
+    "widthPercent": {
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "default": 100
+    }
+  }
+}

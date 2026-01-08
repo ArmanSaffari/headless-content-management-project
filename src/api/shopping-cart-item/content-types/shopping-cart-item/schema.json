@@ -1,0 +1,64 @@
+
+{
+  "kind": "collectionType",
+  "collectionName": "shopping_cart_items",
+  "info": {
+    "singularName": "shopping-cart-item",
+    "pluralName": "shopping-cart-items",
+    "displayName": "shopping-cart-item"
+  },
+  "options": {
+    "comment": ""
+  },
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "itemType": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "event",
+        "subscription-type",
+        "donation-campaign"
+      ]
+    },
+    "originalItemPrice": {
+      "type": "decimal",
+      "required": true
+    },
+    "discountPercentage": {
+      "type": "integer"
+    },
+    "discountAmount": {
+      "type": "decimal"
+    },
+    "discountedItemPrice": {
+      "type": "decimal"
+    },
+    "event": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::event.event"
+    },
+    "subscription-type": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::subscription-type.subscription-type"
+    },
+    "donation-campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::donation-campaign.donation-campaign"
+    },
+    "shopping_cart": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::shopping-cart.shopping-cart",
+      "inversedBy": "items"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

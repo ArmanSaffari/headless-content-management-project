@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_form_checkboxes",
+  "info": {
+    "displayName": "Checkbox",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "defaultValue": {
+      "type": "boolean"
+    },
+    "settings": {
+      "type": "json"
+    },
+    "styles": {
+      "type": "json"
+    },
+    "widthPercent": {
+      "type": "integer",
+      "min": 1,
+      "max": 100,
+      "default": 100
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_subscription_subscription_rule_s",
+  "info": {
+    "displayName": "Subscription-Rule ",
+    "icon": "bell"
+  },
+  "options": {},
+  "attributes": {
+    "ruleType": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "include",
+        "exclude"
+      ]
+    },
+    "targetType": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "event",
+        "category",
+        "series"
+      ]
+    },
+    "events": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::event.event"
+    },
+    "event_categories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::event-category.event-category"
+    },
+    "event_series": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::event-serie.event-serie"
+    }
+  },
+  "config": {}
+}

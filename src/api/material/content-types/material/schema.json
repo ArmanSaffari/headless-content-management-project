@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "materials",
+  "info": {
+    "singularName": "material",
+    "pluralName": "materials",
+    "displayName": "Material"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "creators": {
+      "type": "string"
+    },
+    "publisherInstitution": {
+      "type": "string"
+    },
+    "placeOfPublication": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "language": {
+      "type": "string"
+    },
+    "mediaType": {
+      "type": "string"
+    },
+    "linkMoreInfo": {
+      "type": "string"
+    },
+    "siteSection": {
+      "type": "enumeration",
+      "enum": [
+        "library",
+        "archives",
+        "nbcl"
+      ]
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "editedBy": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}

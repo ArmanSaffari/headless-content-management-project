@@ -1,0 +1,95 @@
+{
+  "collectionName": "components_shared_media",
+  "info": {
+    "displayName": "Media",
+    "icon": "file-video",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "customCss": {
+      "type": "text",
+      "description": "Raw CSS rules that will be applied to this component"
+    },
+    "styles": {
+      "type": "json",
+      "default": {},
+      "description": "Structured JSON styles for dynamic rendering"
+    },
+    "description": {
+      "type": "text"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "title": {
+      "type": "string"
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true
+    },
+    "isExternal": {
+      "type": "boolean",
+      "default": false
+    },
+    "externalLink": {
+      "type": "string"
+    },
+    "separatedTitle": {
+      "type": "boolean",
+      "default": false
+    },
+    "titlePosition": {
+      "type": "enumeration",
+      "enum": [
+        "overlay",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "imageWidthPercentage": {
+      "type": "integer",
+      "max": 100,
+      "min": 0,
+      "default": 50
+    },
+    "showSubtitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "subtitle": {
+      "type": "text"
+    },
+    "showCaption": {
+      "type": "boolean",
+      "default": true
+    },
+    "caption": {
+      "type": "text"
+    },
+    "link": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "video",
+        "image"
+      ]
+    }
+  }
+}

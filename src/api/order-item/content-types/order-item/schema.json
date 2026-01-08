@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "order_items",
+  "info": {
+    "singularName": "order-item",
+    "pluralName": "order-items",
+    "displayName": "Order-Item"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "itemType": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "attendee",
+        "subscription",
+        "donation"
+      ]
+    },
+    "itemPrice": {
+      "type": "decimal",
+      "required": true
+    },
+    "attendee": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::attendee.attendee",
+      "inversedBy": "order_item"
+    },
+    "subscription": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::subscription.subscription",
+      "inversedBy": "order_item"
+    },
+    "donation_campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::donation-campaign.donation-campaign",
+      "inversedBy": "order_items"
+    },
+    "deletedAt": {
+      "type": "datetime"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "order_items"
+    }
+  }
+}

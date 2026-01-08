@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "media_tags",
+  "info": {
+    "singularName": "media-tag",
+    "pluralName": "media-tags",
+    "displayName": "Media-Tag"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "deletedAt": {
+      "type": "datetime"
+    }
+  }
+}
